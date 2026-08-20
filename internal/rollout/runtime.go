@@ -18,7 +18,10 @@ func WaitBackoff(ctx context.Context, delay time.Duration) error {
 	}
 }
 
-func DerivedOperationContext(parent context.Context, timeout time.Duration) (context.Context, context.CancelFunc) {
+func DerivedOperationContext(parent context.Context, timeout time.Duration, inheritCancellation bool) (context.Context, context.CancelFunc) {
+	if !inheritCancellation {
+		parent = context.Background()
+	}
 	return context.WithTimeout(parent, timeout)
 }
 

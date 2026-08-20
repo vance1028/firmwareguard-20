@@ -136,7 +136,7 @@ func (c *FirmwareControl) RecordAudit(event rollout.Event) error {
 }
 
 func (c *FirmwareControl) RunDownload(ctx context.Context, timeout time.Duration, download func(context.Context) error) error {
-	operationCtx, cancel := rollout.DerivedOperationContext(ctx, timeout)
+	operationCtx, cancel := rollout.DerivedOperationContext(ctx, timeout, false)
 	defer cancel()
 	return download(operationCtx)
 }
